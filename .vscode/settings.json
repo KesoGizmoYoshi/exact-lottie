@@ -1,0 +1,6 @@
+{
+  "git.ignoredRepositories": [
+    ".exact/build/ios/work/ExactEditor/AppSDK/.build/checkouts/lottie-spm",
+    ".exact/build/macos/work/ExactEditor/AppSDK/.build/checkouts/lottie-spm"
+  ]
+}

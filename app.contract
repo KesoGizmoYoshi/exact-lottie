@@ -1,0 +1,38 @@
+// The test app: one Lottie file, with buttons for everything the player can do.
+use lottie-view from "local/lottie"
+
+component App:
+  state paused = false
+  state loop = true
+  state speed = 1
+  state finishes = 0
+  state problem = ""
+  action togglePaused:
+    paused = !paused
+  action toggleLoop:
+    loop = !loop
+  action toggleSpeed:
+    speed = speed == 1 ? 2 : 1
+  action ended:
+    finishes = finishes + 1
+    paused = true
+  action broke(message: string):
+    problem = message
+  view:
+    column height="100%" box-sizing="border-box" padding=24 gap=16 align-items="center" justify-content="center":
+      lottie-view source="assets/lottie/ball.json"
+        paused=paused
+        loop=loop
+        speed=speed
+        finished=ended
+        failed=broke
+        width=240
+        height=240
+      text (paused ? "Paused" : "Playing") testId="status"
+      text `Finished ${finishes} ${finishes == 1 ? "time" : "times"}` testId="finishes"
+      if problem != "":
+        text problem testId="problem"
+      row gap=12:
+        button (paused ? "Play" : "Pause") press=togglePaused testId="play"
+        button (loop ? "Loop: on" : "Loop: off") press=toggleLoop testId="loop"
+        button `Speed: ${speed}x` press=toggleSpeed testId="speed"

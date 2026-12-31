@@ -1,0 +1,9 @@
+test "the buttons change what the player is told":
+  expect text "status" == "Playing"
+  tap "play"
+  expect text "status" == "Paused"
+  expect text "play" == "Play"
+  tap "loop"
+  expect text "loop" == "Loop: off"
+  tap "speed"
+  expect text "speed" == "Speed: 2x"

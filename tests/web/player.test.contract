@@ -1,0 +1,49 @@
+// These need the real player, so they run in a browser: `exact test web tests/web`.
+// The ball's file is 2 seconds long.
+
+test "without loop it finishes at the end, and Play starts again" on web:
+  tap "loop"
+  clock +1999
+  expect text "finishes" == "Finished 0 times"
+  expect text "status" == "Playing"
+  clock +1
+  expect text "finishes" == "Finished 1 time"
+  expect text "status" == "Paused"
+  tap "play"
+  clock +1999
+  expect text "finishes" == "Finished 1 time"
+  clock +1
+  expect text "finishes" == "Finished 2 times"
+
+test "pause holds its place" on web:
+  tap "loop"
+  clock +1500
+  tap "play"
+  clock +5000
+  expect text "finishes" == "Finished 0 times"
+  tap "play"
+  clock +499
+  expect text "finishes" == "Finished 0 times"
+  clock +1
+  expect text "finishes" == "Finished 1 time"
+
+test "double speed takes half the time" on web:
+  tap "loop"
+  tap "speed"
+  clock +999
+  expect text "finishes" == "Finished 0 times"
+  clock +1
+  expect text "finishes" == "Finished 1 time"
+
+test "with loop it never finishes" on web:
+  clock +9000
+  expect text "finishes" == "Finished 0 times"
+  expect text "status" == "Playing"
+
+test "a missing file says so" on web:
+  answer fetch "/exact-app-modules" with 404 "gone"
+  expect text "problem" == "No file assets/lottie/ball.json. List its folder under assets in app.json."
+
+test "a file that is not Lottie says so" on web:
+  answer fetch "/exact-app-modules" with 200 { "hello": "world" }
+  expect text "problem" == "assets/lottie/ball.json is not a Lottie file that this player can read."

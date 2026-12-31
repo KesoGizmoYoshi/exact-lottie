@@ -1,0 +1,27 @@
+{
+  "name": "Exact Lottie",
+  "short_name": "Lottie",
+  "id": "com.example.exact-lottie-demo",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "app": {
+    "id": "com.example.exact-lottie-demo",
+    "name": "Exact Lottie"
+  },
+  "packages": ["local/lottie"],
+  "assets": ["assets/lottie"],
+  "host": {
+    "ios": {
+      "minimumOS": "17.0",
+      "deviceFamily": ["iphone"]
+    },
+    "macos": {
+      "minimumOS": "14.0",
+      "window": { "width": 402, "height": 700, "minWidth": 320, "minHeight": 420 }
+    },
+    "android": {},
+    "web": {}
+  }
+}

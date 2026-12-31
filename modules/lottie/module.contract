@@ -1,0 +1,8 @@
+module:
+  view lottie-view:
+    prop source: string
+    prop paused: boolean
+    prop loop: boolean
+    prop speed: number
+    event finished()
+    event failed(message: string)

@@ -1,0 +1,12 @@
+{
+  "name": "exact-lottie",
+  "version": "0.1.0",
+  "description": "Play Lottie animations in Exact 3 apps on iPhone, Mac, Android and the web.",
+  "keywords": ["exact", "lottie", "animation", "ios", "macos", "android", "web"],
+  "license": "MIT AND Apache-2.0",
+  "type": "module",
+  "bin": { "exact-lottie": "bin/exact-lottie.mjs" },
+  "engines": { "node": ">=18.3" },
+  "files": ["bin", "modules", "assets/lottie/ball.json"],
+  "scripts": { "test": "bun test tests/setup" }
+}
